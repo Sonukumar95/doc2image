@@ -1,0 +1,2 @@
+# Architecture
+Single React application, PDF.js worker, sequential canvas rendering, blob storage, thumbnail URLs and ZIP STORE compression. Word API converts to PDF and returns bytes; the same local rendering pipeline is reused for settings changes. State is guarded by operation IDs and AbortController. Backend uses one process, semaphore plus bounded admission and ephemeral isolated profiles. Conservative canvas cap 36 million pixels; output blob budget 350 MiB and ZIP input budget 150 MiB. These limits are provisional, not device-specific guarantees.

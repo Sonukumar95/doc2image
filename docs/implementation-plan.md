@@ -1,0 +1,6 @@
+# Acceptance and follow-up
+Implemented core upload/consent, settings, page parsing, browser rendering pipeline, metadata writing, preview, download, ZIP, Word API, authentication, security controls and deployment configuration.
+
+Verified locally: backend pytest suite, including actual LibreOffice conversion of synthetic DOCX with table, image, header/footer and mixed sections. No hosted or constrained-container validation.
+
+Outstanding: npm lockfile and frontend build/test execution; expand real PDF fixtures to encrypted/scanned/vector/font variants; add React Testing Library tests; check downloaded pixel data and DPI metadata together; legacy DOC fixture, timeout/concurrency/cleanup tests; visual regression and browser/mobile device validation; test exact size limits; backend egress isolation and hostile inputs; actual hosting resource measurements and deployment; automated sitemap toggle. Preview zoom is basic, and retry uses current settings (avoid changing settings before retry). ZIP batches are selected manually. Browser cancellation does not abort server-side jobs immediately. No automatic public mode hardening. Do not claim full specification acceptance until these are completed.

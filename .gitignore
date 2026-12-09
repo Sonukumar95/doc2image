@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.local
+frontend/public/pdf-assets/
+playwright-report/
+test-results/
+
+.DS_Store

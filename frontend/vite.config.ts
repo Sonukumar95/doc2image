@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite'; import react from '@vitejs/plugin-react'; import tailwind from '@tailwindcss/vite'; import {cpSync,existsSync} from 'node:fs';
+export default defineConfig({plugins:[react(),tailwind(),{name:'local-pdf-assets',buildStart(){for(const x of ['cmaps','standard_fonts','wasm']){const p=`node_modules/pdfjs-dist/${x}`;if(existsSync(p))cpSync(p,`public/pdf-assets/${x}`,{recursive:true});}}}]});

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: doc2image-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: PERSONAL_ACCESS_ENABLED
+        value: 'true'
+      - key: PERSONAL_ACCESS_SECRET
+        generateValue: true
+      - key: MAX_CONCURRENT_CONVERSIONS
+        value: '1'
+      - key: MAX_QUEUE_SIZE
+        value: '1'

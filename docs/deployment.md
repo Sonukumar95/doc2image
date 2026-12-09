@@ -1,0 +1,8 @@
+# Free deployment
+As checked 2026-12-07: Cloudflare Pages Free supports static hosting, up to 20,000 files/site and 25 MiB per asset (https://developers.cloudflare.com/pages/platform/limits/). Render Free has 512 MB RAM, 0.1 CPU, 750 free instance hours per workspace/month, spins down after 15 minutes idle (https://render.com/docs/free and https://render.com/docs/compute-plans). Usage and terms may change. No resources have been provisioned.
+
+1. Create a GitHub repository and push this project after generating and committing the npm lockfile. Run CI.
+2. Create a Render Blueprint from render.yaml; select Free, set ALLOWED_ORIGINS to actual frontend HTTPS origin, retain generated PERSONAL_ACCESS_SECRET. Retrieve it from Render dashboard. Ensure no paid resources are selected. Test /health and actual conversions with small and large synthetic documents. Do not assume LibreOffice fits 512 MB.
+3. Create Cloudflare Pages project from GitHub, root frontend, build `npm ci && npm run build`, output dist. Set VITE_API_BASE_URL to actual Render HTTPS URL. Edit public/_headers connect-src to the exact API origin. Keep Word disabled (`VITE_WORD_CONVERSION_ENABLED=false`) until smoke tests pass. Configure actual GitHub URL optionally.
+4. Test PDF offline from backend, Word authentication, cancellation, CORS, downloads and device memory. Monitor Render usage dashboard. Do not add a payment method if suspension is preferred; confirm provider billing settings and quotas. No artificial keepalive. If LibreOffice exceeds limits, disable Word and retain PDF.
+5. Public indexing: remove noindex meta and change robots.txt only when ready; add sitemap.xml with actual URL. Until then no indexing is requested (not an access control).

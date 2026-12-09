@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build: ./frontend
+    ports: ['5173:5173']
+  backend:
+    build: ./backend
+    ports: ['8000:8000']
+    environment:
+      PERSONAL_ACCESS_SECRET: ${PERSONAL_ACCESS_SECRET:?Set PERSONAL_ACCESS_SECRET before starting}
+      PERSONAL_ACCESS_ENABLED: 'true'
+    mem_limit: 512m
+    cpus: 0.1
+    pids_limit: 100
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]

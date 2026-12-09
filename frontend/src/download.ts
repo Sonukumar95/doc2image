@@ -1,0 +1,4 @@
+import JSZip from 'jszip';import type {Result} from './pdf';import {imageName,stem} from './utils';
+export function save(blob:Blob,name:string){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+export function single(r:Result,name:string){save(r.blob,imageName(name,r.page,r.format));}
+export async function archive(rs:Result[],name:string,selected:boolean,progress:(n:number)=>void){if(!rs.length)throw Error('Select at least one image.');if(rs.reduce((n,r)=>n+r.blob.size,0)>150*1048576)throw Error('ZIP exceeds 150 MB. Select a smaller batch or download individually.');const zip=new JSZip();for(const r of rs)zip.file(imageName(name,r.page,r.format),r.blob);const b=await zip.generateAsync({type:'blob',compression:'STORE'},m=>progress(m.percent));save(b,`${stem(name)}_${selected?'selected_images':'images'}.zip`);}
