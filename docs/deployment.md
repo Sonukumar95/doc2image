@@ -1,8 +1,16 @@
-# Free deployment
-As checked 2026-12-07: Cloudflare Pages Free supports static hosting, up to 20,000 files/site and 25 MiB per asset (https://developers.cloudflare.com/pages/platform/limits/). Render Free has 512 MB RAM, 0.1 CPU, 750 free instance hours per workspace/month, spins down after 15 minutes idle (https://render.com/docs/free and https://render.com/docs/compute-plans). Usage and terms may change. No resources have been provisioned.
+# Doc2Image deployment
 
-1. Create a GitHub repository and push this project after generating and committing the npm lockfile. Run CI.
-2. Create a Render Blueprint from render.yaml; select Free, set ALLOWED_ORIGINS to actual frontend HTTPS origin, retain generated PERSONAL_ACCESS_SECRET. Retrieve it from Render dashboard. Ensure no paid resources are selected. Test /health and actual conversions with small and large synthetic documents. Do not assume LibreOffice fits 512 MB.
-3. Create Cloudflare Pages project from GitHub, root frontend, build `npm ci && npm run build`, output dist. Set VITE_API_BASE_URL to actual Render HTTPS URL. Edit public/_headers connect-src to the exact API origin. Keep Word disabled (`VITE_WORD_CONVERSION_ENABLED=false`) until smoke tests pass. Configure actual GitHub URL optionally.
-4. Test PDF offline from backend, Word authentication, cancellation, CORS, downloads and device memory. Monitor Render usage dashboard. Do not add a payment method if suspension is preferred; confirm provider billing settings and quotas. No artificial keepalive. If LibreOffice exceeds limits, disable Word and retain PDF.
-5. Public indexing: remove noindex meta and change robots.txt only when ready; add sitemap.xml with actual URL. Until then no indexing is requested (not an access control).
+- Frontend: https://doc2image.pages.dev on Cloudflare Pages, deployed via Direct Upload.
+- Word API: https://doc2image-api.onrender.com on Render Free, managed by the repository's `render.yaml` Blueprint.
+
+## Build and publish the frontend
+
+From `frontend`, run `npm ci`, `npm test`, and `npm run build`. Vite reads the public API URL and Word conversion flag from `.env.production`. In the existing Cloudflare Pages project, create a Production deployment and upload the contents of `frontend/dist`, including `_headers`.
+
+## Configure the Word API
+
+The Render Blueprint runs the Docker backend with one concurrent conversion and a single queued conversion. When recreating the service, set `ALLOWED_ORIGINS` to `https://doc2image.pages.dev`. If the API hostname changes, update `.env.production` and the `connect-src` directive in `frontend/public/_headers` before rebuilding.
+
+Render generates `PERSONAL_ACCESS_SECRET`. Keep it in Render and keep `PERSONAL_ACCESS_ENABLED=true`. Authorized users enter the token in Doc2Image after choosing a Word file. Never put the token in Git or in a `VITE_*` variable.
+
+After deploy, check `/health` on the Word API, verify that it rejects invalid tokens, and test PNG or JPEG downloads from a sample Word file on the live frontend. Test PDF conversion separately.
