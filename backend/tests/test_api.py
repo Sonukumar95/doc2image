@@ -30,3 +30,32 @@ def test_real_word(client):
     r=post(client,doc_bytes());assert r.status_code==200,r.text[:200];assert r.content.startswith(b'%PDF-');assert r.headers['cache-control']=='no-store';assert not list(main.ROOT.glob('job-*'))
 def test_limit(client,monkeypatch):
     monkeypatch.setattr(main,'MAX',1024);assert post(client,b'x'*1025).status_code==413
+
+def test_malformed_multipart(client):
+    r = client.post('/api/v1/convert/word-to-pdf', content=b'invalid',
+                    headers={**HEAD, 'Content-Type': 'multipart/form-data'})
+    assert r.status_code == 400
+
+def test_wrong_field(client):
+    r = client.post('/api/v1/convert/word-to-pdf', files={'wrong': ('test.docx', b'x')}, headers=HEAD)
+    assert r.status_code == 400
+
+def test_macro_archive(client):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('[Content_Types].xml', 'x')
+        z.writestr('word/document.xml', 'x')
+        z.writestr('word/vbaProject.bin', 'x')
+    r = post(client, b.getvalue())
+    assert r.status_code == 422
+    assert r.json()['code'] == 'MACROS'
+
+def test_rate_limit(client, monkeypatch):
+    monkeypatch.setattr(main, 'RATE', 1)
+    assert post(client, b'invalid').status_code == 415
+    assert post(client, b'invalid').status_code == 429
+
+def test_invalid_mime(client):
+    r = client.post('/api/v1/convert/word-to-pdf', files={'file': ('test.docx', b'x', 'text/html')}, headers=HEAD)
+    assert r.status_code == 415
+    assert r.json()['code'] == 'MIME'
