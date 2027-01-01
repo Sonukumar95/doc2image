@@ -35,7 +35,7 @@ Docker is optional: export a local `PERSONAL_ACCESS_SECRET` first, then run `doc
 
 After obtaining dependencies and PDF.js assets from available package mirrors, PDF conversion does not require an internet connection. Word conversion requires an available local LibreOffice installation; use PDF-only mode if LibreOffice cannot be provided. Do not use real documents, production credentials, or live services during local testing.
 
-The committed `frontend/.env.production` contains public deployment configuration, not secrets. To produce a local preview build without targeting the hosted API, explicitly override its base URL:
+This development branch intentionally omits the hosted-service environment configuration. The default API base URL is localhost; an explicit local preview build can be produced with:
 
 ```sh
 # From frontend/
@@ -74,7 +74,7 @@ The main-branch [CI run on December 30, 2026](https://github.com/Sonukumar95/doc
 - Frontend: production build succeeded, 20 unit tests passed, and npm audit reported zero vulnerabilities at the time of the run.
 - Browser E2E: 30 tests passed across Chromium, Firefox, and WebKit.
 
-The frontend lockfile is committed and CI checks the build, tests, and dependencies. This is not a security certification or a live-deployment verification. Public service hardening, larger/complex document coverage, resource management, cancellation and failure recovery, and visual regression testing remain areas for improvement. See [implementation plan](docs/implementation-plan.md), [security limitations](docs/security.md), and [deployment guide](docs/deployment.md).
+The frontend lockfile is committed and CI checks the build, tests, and dependencies. This is not a security certification or a live-deployment verification. Public service hardening, larger/complex document coverage, resource management, cancellation and failure recovery, and visual regression testing remain areas for improvement. See [implementation plan](docs/implementation-plan.md), [security limitations](docs/security.md), and [local deployment notes](docs/deployment.md).
 
 ## License
 

@@ -8,12 +8,11 @@ frontend/public/pdf-assets/
 playwright-report/
 test-results/
 
-# Local environment files; commit only sanitized examples and public frontend config.
+# Local environment files; commit only sanitized examples.
 .env
 .env.*
 !.env.example
 !.env.*.example
-!/frontend/.env.production
 
 # Private keys and certificate bundles
 *.pem
