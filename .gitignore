@@ -1,12 +1,34 @@
+# Dependencies, build output, and generated assets
 node_modules/
 dist/
 .venv/
 __pycache__/
 .pytest_cache/
-.env
-.env.local
 frontend/public/pdf-assets/
 playwright-report/
 test-results/
 
+# Local environment files; commit only sanitized examples and public frontend config.
+.env
+.env.*
+!.env.example
+!.env.*.example
+!/frontend/.env.production
+
+# Private keys and certificate bundles
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and local document/conversion workspace
+*.log
+logs/
+uploads/
+local-documents/
+conversion-output/
+tmp/
+temp/
+
+# OS metadata
 .DS_Store
